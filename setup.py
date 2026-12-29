@@ -31,7 +31,6 @@ setup(
     install_requires=[
         "afscripting>=3.0.0,<4.0.0",
         "eflookup>=5.0.0,<6.0.0",
-        "numpy==2.1.1",
     ],
     dependency_links=[
         "https://pypi.airfire.org/simple/afscripting/"

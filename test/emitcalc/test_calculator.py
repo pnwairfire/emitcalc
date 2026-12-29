@@ -3,8 +3,7 @@ __author__      = "Joel Dubowy"
 import copy
 
 from eflookup.lookup import BasicEFLookup
-from numpy.testing import assert_approx_equal
-from pytest import raises#, mark
+from pytest import approx, raises
 
 from emitcalc.calculator import EmissionsCalculator
 
@@ -244,13 +243,8 @@ def assert_results_are_approximately_equal(expected, actual):
                         if expected[c][sc][cp][s][i] is None:
                             assert None == actual[c][sc][cp][s][i]
                         else:
-                            # first argument in assert_approx_equal is actual,
-                            # second is epected (it doesn't matter except that
-                            # error message will be misleading if order is reversed)
-                            assert_approx_equal(
-                                actual[c][sc][cp][s][i],
-                                expected[c][sc][cp][s][i],
-                                significant=8  # arbitrarily chose 8
+                            assert actual[c][sc][cp][s][i] == approx(
+                                expected[c][sc][cp][s][i], rel=1e-8, abs=0
                             )
 
 ##nashbar
